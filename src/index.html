@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<title>OMA-NetDrive</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav class="menubar" id="menubar">
+    <div class="menu">
+      <button class="menu-btn" data-menu="file" data-i18n="menuFile">File</button>
+      <div class="menu-list hidden" id="menu-file">
+        <button id="mRefresh" data-i18n="refreshMounts">Refresh mounted drives</button>
+        <button id="mQuit" data-i18n="quit">Quit</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="edit" data-i18n="menuEdit">Edit</button>
+      <div class="menu-list hidden" id="menu-edit">
+        <button id="mCopy" data-i18n="copyMounts">Copy mounted list</button>
+        <button id="mClear" data-i18n="clearForm">Clear form</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="tools" data-i18n="menuTools">Tools</button>
+      <div class="menu-list hidden" id="menu-tools">
+        <button id="mSettings" data-i18n="settings">Settings</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="help" data-i18n="menuHelp">Help</button>
+      <div class="menu-list hidden" id="menu-help">
+        <button id="mAbout" data-i18n="about">About</button>
+      </div>
+    </div>
+    <span class="spacer"></span>
+    <span id="manualBadge" class="badge" data-i18n="manualOnly">Button only — never auto-connects</span>
+  </nav>
+  <div id="resultBar" class="result hidden"><span id="resultText"></span>
+    <button id="resultClose" aria-label="Close">✕</button></div>
+</header>
+
+<main>
+  <section id="leftPane">
+    <h2 data-i18n="connectTitle">Connect a network drive (SMB · NFS)</h2>
+    <label class="field"><span data-i18n="bmName">Bookmark name</span>
+      <input id="fName" type="text" autocomplete="off"></label>
+    <label class="field"><span data-i18n="address">Address</span>
+      <input id="fUrl" type="text" autocomplete="off" spellcheck="false"></label>
+    <div class="form-grid">
+      <label class="field"><span data-i18n="account">Account (optional)</span>
+        <input id="fUser" type="text" autocomplete="off" spellcheck="false"></label>
+      <label class="field"><span data-i18n="password">Password (optional)</span>
+        <input id="fPass" type="password" autocomplete="off"></label>
+    </div>
+    <label class="row"><input type="checkbox" id="fAnon">
+      <span data-i18n="anonymous">Anonymous / guest (no account)</span></label>
+    <p class="hint" id="passHint" data-i18n="passHint">The password is used only to connect, or saved only inside the bookmark file (owner-only, 0600) when you save a bookmark. It is never shown or logged. Leave it empty to keep a saved one while editing.</p>
+    <div class="actions">
+      <button id="connectBtn" class="primary big" data-i18n="connect">Connect</button>
+      <button id="saveBtn" class="big" data-i18n="saveBookmark">☆ Save bookmark</button>
+      <button id="cancelEditBtn" class="big hidden" data-i18n="cancelEdit">Cancel edit</button>
+    </div>
+    <p class="hint" id="editNote"></p>
+    <p class="hint" id="gioNote"></p>
+
+    <h2 data-i18n="bookmarksTitle">☆ Bookmarks</h2>
+    <div id="bmList" class="card-list"></div>
+  </section>
+
+  <section id="rightPane">
+    <div class="row wrap">
+      <h2 data-i18n="mountsTitle">Mounted network drives</h2>
+      <span class="spacer"></span>
+      <button id="refreshBtn" class="primary" data-i18n="refresh">Refresh</button>
+    </div>
+    <div class="count" id="mountCount"></div>
+    <div id="mountList" class="card-list grow"></div>
+    <p class="hint" data-i18n="mountsHint">SMB, NFS, rclone and GVfs mounts from the system mount list. Open folder opens the mounted folder in your file manager. Disconnect asks first, and only unmounts drives shown here.</p>
+  </section>
+</main>
+
+<div id="confirmPanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 id="confirmTitle"></h2>
+    <div id="confirmBody" class="confirm-body"></div>
+    <div class="modal-actions">
+      <button id="confirmCancel" data-i18n="cancel">Cancel</button>
+      <button id="confirmOk" class="primary" data-i18n="confirmRun">Run</button>
+    </div>
+  </div>
+</div>
+
+<div id="settingsPanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 data-i18n="settings">Settings</h2>
+    <label class="row"><span data-i18n="theme">Theme</span>
+      <select id="setTheme"></select></label>
+    <label class="row"><span data-i18n="language">Language</span>
+      <select id="setLang"><option value="en">English</option><option value="ko">한국어</option></select></label>
+    <p class="hint" id="dataPath"></p>
+    <p class="hint" id="bmPath"></p>
+    <div class="modal-actions">
+      <button id="settingsClose" class="primary" data-i18n="saveClose">Save &amp; Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="aboutPanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 data-i18n="about">About</h2>
+    <p class="about-text" data-i18n="aboutText">SMB and NFS network drives for Linux, split out of BuffloExplorer. Connect by address (smb://host/share, nfs://host/path) through the system gvfs, keep bookmarks, see what is mounted, open the folder, disconnect. Nothing connects on its own: every mount and unmount waits for your button and a preview you confirm. Passwords, when saved, live only in the owner-only bookmark file. WebDAV, FTP and SSH are not in this app.</p>
+    <div class="modal-actions">
+      <button id="aboutClose" class="primary" data-i18n="close">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<footer><span id="status"></span><span class="spacer"></span><span>omanetdrive-v2 · v0.2.0</span></footer>
+<script src="app.js"></script>
+</body>
+</html>
