@@ -5,7 +5,7 @@
  "kind": "linux",
  "version": "v2",
  "display_version": "0.2.0",
- "released_at": "2026-12-24",
+ "released_at": "2026-12-25",
  "summary": "Network-drive feature split out of BuffloExplorer v29 (backup_net.rs + bookmarks.rs kind net): gio mount connect for smb:// and nfs:// only (Explorer's sftp/ftp belonged to FTP/SSH and are excluded; WebDAV was never in Explorer and is not added), mount list from /proc/mounts filtered exactly like the original (cifs/smb/nfs/fuse.rclone/fuse.gvfsd, rclone listed not created), disconnect gio mount -u then fusermount3/fusermount/umount, open folder via xdg-open, copy path. Button only, never auto-connects; connect/disconnect/bookmark-delete show a preview and run only after confirm, with progress status + done/failure notices. Bookmarks name/address/account/guest/optional password in ~/.local/share/omanetdrive/bookmarks.json mode 0600 only; password goes to gio on stdin (User/Domain/Password prompts), masked from output, never returned to the window (has_password only), never in address/settings/logs/zip; first run imports Explorer network bookmarks name+address. Pastel caramel drive+network-nodes icon (no face-like elements), Cafe Caramel default, 10 themes, English default/Korean saved, name in title bar only, File/Edit/Tools/Help menu, footer omanetdrive-v1 · v0.1.0. Xubuntu 24.04 KDE X11.",
  "category": "데스크톱·유틸리티",
  "title_ko": "OMA-NetDrive",
